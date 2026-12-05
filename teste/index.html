@@ -446,6 +446,13 @@
     .credit { text-align: center; font-size: 10px; letter-spacing: 0.04em; color: var(--txt-dim-2); margin-top: 6px; }
     .credit a { color: #8C52FF; font-weight: 600; text-decoration: none; }
     .credit a:hover { text-decoration: underline; }
+    .progress {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 40;
+      height: 4px; background: rgba(255, 255, 255, 0.08);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .progress.show { opacity: 1; }
+    .progress-fill { height: 100%; width: 0; background: var(--neon); transition: width 0.45s ease; }
   </style>
 </head>
 
@@ -453,6 +460,7 @@
   <div class="app-wrap">
     <main class="app">
       <div class="grid-overlay"></div>
+      <div class="progress" id="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
 
       <!-- ============================= TELA 1 — HOME ============================= -->
       <section id="screen-1" class="screen active">
@@ -517,7 +525,7 @@
           Voltar
         </button>
 
-        <span class="step-label">PASSO 1 DE 3</span>
+        <span class="step-label">SOBRE VOCÊ</span>
         <h2 class="title mt-1">Vamos nos<br/>conhecer.</h2>
         <p class="muted mt-2">Preencha os campos abaixo para começarmos.</p>
 
@@ -565,7 +573,7 @@
           Voltar
         </button>
 
-        <span class="step-label">PASSO 2 DE 3</span>
+        <span class="step-label">SEU OBJETIVO</span>
         <h2 class="title mt-1">O que você está<br/>procurando, <span id="nome-tela3" class="neon">?</span></h2>
         <p class="muted mt-2">Escolha a opção que mais combina com você.</p>
 
@@ -898,8 +906,21 @@
       const el = document.getElementById(id);
       el.classList.add('active');
       el.scrollTop = 0;
+      atualizarProgresso(id);
     }
     function goTo(n) { showScreen('screen-' + n); }
+
+    // Progresso da triagem (fração da barra em cada tela)
+    const PROGRESSO = {
+      'screen-2': 0.2, 'screen-3': 0.4, 'screen-4': 0.6, 'screen-5': 0.8,
+      'screen-feedback': 0.8, 'screen-consultoria': 0.8, 'screen-pref': 1,
+    };
+    function atualizarProgresso(id) {
+      const bar = document.getElementById('progress');
+      const v = PROGRESSO[id];
+      bar.classList.toggle('show', v !== undefined);
+      document.getElementById('progress-fill').style.width = ((v || 0) * 100) + '%';
+    }
 
     // Frases motivacionais rotativas (Tela 1)
     const frases = [
