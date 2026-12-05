@@ -418,6 +418,27 @@
     .mt-6 { margin-top: 24px; }
     .mt-1 { margin-top: 4px; }
     .mt-2 { margin-top: 8px; }
+
+    /* =====================================================================
+       DESIGN v2 — cantos retos, sem brilho neon (visual mais sóbrio)
+       ===================================================================== */
+    :root { --r: 2px; }
+    .btn-primary, .offer-card, .option-card, .info-card, .price-tag,
+    .input, .select, .pref-opt, .pref-note, .oc-badge, .modal-icon,
+    .modal-close, .fb-circle { border-radius: var(--r); }
+    .modal { border-radius: 4px; }
+    .pref-opt .pref-check { border-radius: 1px; }
+    @media (min-width: 480px) { .app { border-radius: 4px; } }
+
+    .btn-primary { box-shadow: none; letter-spacing: 0.04em; font-size: 16px; }
+    .btn-primary:hover { background: #b6f04d; }
+    .pulse-glow { animation: none; }
+    .offer-card:hover, .option-card:hover { box-shadow: none; }
+    .option-card:hover, .offer-card:hover { border-color: rgba(163, 230, 53, 0.7); }
+
+    /* seleção marcada por borda + faixa lateral, sem brilho */
+    .pref-opt[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--neon); background: rgba(163, 230, 53, 0.07); }
+    .oc-badge, .modal-icon, .fb-circle { background: transparent; border: 1px solid rgba(163, 230, 53, 0.35); }
   </style>
 </head>
 
