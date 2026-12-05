@@ -457,8 +457,26 @@
     }
     .progress.show { opacity: 1; }
     .progress-fill { height: 100%; width: 0; background: var(--neon); transition: width 0.45s ease; }
-    .fora-txt { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.7); }
-    .fora-list { margin-top: 28px; padding: 18px; border: 1px solid var(--border); border-left: 3px solid var(--neon); background: var(--graphite-2); }
+    .fora-aviso { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); background: var(--graphite-2); font-size: 13px; color: rgba(255,255,255,0.75); border-radius: var(--r); }
+    .fora-aviso svg { color: var(--txt-dim); }
+    .fora-h { font-size: 32px; line-height: 1.08; }
+    .fora-txt { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.78); }
+    .fora-txt strong { color: #fff; }
+    .fora-lbl { margin-top: 26px; }
+    .fora-list { padding: 18px; border: 1px solid var(--border); border-left: 3px solid var(--neon); background: var(--graphite-2); gap: 14px; }
+    .fora-list li { font-size: 14px; }
+    .fora-list strong { color: #fff; }
+    .link-sec { display: block; width: 100%; margin-top: 14px; padding: 6px; font-size: 13px; color: var(--txt-dim); text-decoration: underline; text-underline-offset: 3px; }
+    .plano { margin-top: 20px; border: 1px solid var(--border); border-top: 3px solid var(--neon); background: var(--graphite-2); border-radius: var(--r); }
+    .plano-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px 16px 14px; border-bottom: 1px solid var(--border); }
+    .plano-nome { font-family: var(--font-display); font-weight: 800; font-size: 17px; }
+    .plano-sub { font-size: 12px; color: var(--txt-dim); margin-top: 2px; }
+    .plano-preco { font-family: var(--font-display); font-weight: 800; font-size: 26px; color: var(--neon); line-height: 1; white-space: nowrap; }
+    .plano-preco span { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 600; }
+    .plano-itens { list-style: none; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .plano-itens li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.78); }
+    .plano-itens li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; background: var(--neon); }
+    #screen-consultoria .options { margin-top: 20px; }
   </style>
 </head>
 
@@ -746,14 +764,17 @@
           Voltar
         </button>
 
-        <span class="step-label">CONSULTORIA ONLINE</span>
-        <h2 class="title sm mt-1">Seu resultado não<br/>depende da distância.</h2>
-        <p class="muted mt-2 fora-txt" id="fora-texto"></p>
+        <div class="fora-aviso"><svg class="icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span id="fora-aviso-txt"></span></div>
 
+        <h2 class="title mt-6 fora-h">O mesmo personal.<br/><span class="neon">Onde você estiver.</span></h2>
+        <p class="fora-txt mt-2">Treine com o Thallys pela <strong>Consultoria Online</strong>, no seu ritmo.</p>
+
+        <span class="field-label fora-lbl">O que você recebe</span>
         <ul class="modal-list fora-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Treino personalizado no app, com vídeo de cada exercício.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ajustes contínuos conforme a sua evolução.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Suporte direto com o Thallys pelo WhatsApp.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Treino e dieta feitos para você</strong>, no app, com vídeo de cada exercício.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Ajustes a cada fase</strong>, conforme a sua evolução.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>O Thallys no seu WhatsApp</strong> para tirar dúvidas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Liberdade total</strong>: seu horário, sua academia.</span></li>
         </ul>
 
         <div class="pref-actions">
@@ -761,6 +782,7 @@
             CONHECER A CONSULTORIA
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
+          <button class="link-sec" onclick="dados.objetivo = 'Personal Presencial (fora da região, quer conversar antes)'; enviarWhatsApp();">Prefiro conversar antes no WhatsApp</button>
         </div>
       </section>
 
@@ -787,7 +809,22 @@
 
         <span class="step-label">CONSULTORIA ONLINE</span>
         <h2 class="title sm mt-1">Como você prefere<br/>seguir agora?</h2>
-        <p class="muted mt-2">Escolha a melhor opção para você.</p>
+
+        <div class="plano">
+          <div class="plano-top">
+            <div>
+              <p class="plano-nome">Consultoria Online</p>
+              <p class="plano-sub">Acompanhamento mensal com o Thallys</p>
+            </div>
+            <p class="plano-preco">R$ 250<span>/mês</span></p>
+          </div>
+          <ul class="plano-itens">
+            <li>Treino personalizado no app, com vídeo de cada exercício</li>
+            <li>Dieta e ajustes contínuos conforme a sua evolução</li>
+            <li>Suporte direto com o Thallys pelo WhatsApp</li>
+            <li>Treine no seu horário, onde estiver</li>
+          </ul>
+        </div>
 
         <div class="options">
           <button class="option-card" onclick="consultoriaDuvidas()">
@@ -1016,9 +1053,8 @@
 
       if (outraCidade) {
         if (objetivo === 'Personal Trainer Presencial') {
-          document.getElementById('fora-texto').textContent =
-            'O atendimento presencial ainda não está disponível em ' + dados.cidade +
-            ', mas você pode chegar ao mesmo resultado com a Consultoria Online, treinando de onde estiver.';
+          document.getElementById('fora-aviso-txt').textContent =
+            'O Personal Presencial ainda não chega em ' + dados.cidade + '.';
           showScreen('screen-fora');
         } else {
           enviarWhatsApp();
