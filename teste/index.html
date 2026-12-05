@@ -457,6 +457,8 @@
     }
     .progress.show { opacity: 1; }
     .progress-fill { height: 100%; width: 0; background: var(--neon); transition: width 0.45s ease; }
+    .fora-txt { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.7); }
+    .fora-list { margin-top: 28px; padding: 18px; border: 1px solid var(--border); border-left: 3px solid var(--neon); background: var(--graphite-2); }
   </style>
 </head>
 
@@ -737,6 +739,31 @@
         </div>
       </section>
 
+      <!-- ============================= TELA FORA DA REGIÃO ============================= -->
+      <section id="screen-fora" class="screen pad">
+        <button class="back-btn" onclick="goTo(3)">
+          <svg class="icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Voltar
+        </button>
+
+        <span class="step-label">CONSULTORIA ONLINE</span>
+        <h2 class="title sm mt-1">Seu resultado não<br/>depende da distância.</h2>
+        <p class="muted mt-2 fora-txt" id="fora-texto"></p>
+
+        <ul class="modal-list fora-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Treino personalizado no app, com vídeo de cada exercício.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ajustes contínuos conforme a sua evolução.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Suporte direto com o Thallys pelo WhatsApp.</li>
+        </ul>
+
+        <div class="pref-actions">
+          <button class="btn-primary" onclick="dados.objetivo = 'Consultoria Online'; showScreen('screen-consultoria');">
+            CONHECER A CONSULTORIA
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
       <!-- ============================= TELA FEEDBACK ============================= -->
       <section id="screen-feedback" class="screen pad feedback">
         <div class="fb-circle">
@@ -922,7 +949,7 @@
     // Progresso da triagem (fração da barra em cada tela)
     const PROGRESSO = {
       'screen-2': 0.2, 'screen-3': 0.4, 'screen-4': 0.6, 'screen-5': 0.8,
-      'screen-feedback': 0.8, 'screen-consultoria': 0.8, 'screen-pref': 1,
+      'screen-feedback': 0.8, 'screen-fora': 0.6, 'screen-consultoria': 0.8, 'screen-pref': 1,
     };
     function atualizarProgresso(id) {
       const bar = document.getElementById('progress');
@@ -989,12 +1016,10 @@
 
       if (outraCidade) {
         if (objetivo === 'Personal Trainer Presencial') {
-          mostrarFeedback(
-            'Presencial indisponível na sua região 😔',
-            'Mas temos uma excelente notícia! Você pode ter os mesmos resultados com a nossa Consultoria Online de qualquer lugar do mundo!',
-            'Quero conhecer a Consultoria',
-            () => { dados.objetivo = 'Consultoria Online'; showScreen('screen-consultoria'); }
-          );
+          document.getElementById('fora-texto').textContent =
+            'O atendimento presencial ainda não está disponível em ' + dados.cidade +
+            ', mas você pode chegar ao mesmo resultado com a Consultoria Online, treinando de onde estiver.';
+          showScreen('screen-fora');
         } else {
           enviarWhatsApp();
         }
