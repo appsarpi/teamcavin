@@ -477,6 +477,8 @@
     .plano-itens li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.78); }
     .plano-itens li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; background: var(--neon); }
     #screen-consultoria .options { margin-top: 20px; }
+    .option-card.oc-destaque { border-color: rgba(163, 230, 53, 0.6); border-left: 3px solid var(--neon); background: rgba(163, 230, 53, 0.06); }
+    .oc-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--graphite); background: var(--neon); padding: 2px 6px; margin-bottom: 6px; border-radius: 1px; }
   </style>
 </head>
 
@@ -602,6 +604,18 @@
         <p class="muted mt-2">Escolha a opção que mais combina com você.</p>
 
         <div class="options">
+          <button class="option-card oc-destaque" onclick="escolherObjetivo('Personal Trainer Presencial')">
+            <div class="oc-badge">
+              <svg class="icon lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+            </div>
+            <div class="oc-body">
+              <span class="oc-tag">Mais completo</span>
+              <p class="oc-h">Personal Trainer Presencial</p>
+              <p class="oc-p">Acompanhamento de perto, na prática.</p>
+            </div>
+            <svg class="icon oc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
           <button class="option-card" onclick="escolherObjetivo('Consultoria Online')">
             <div class="oc-badge">
               <svg class="icon lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
@@ -609,17 +623,6 @@
             <div class="oc-body">
               <p class="oc-h">Consultoria Online</p>
               <p class="oc-p">Treine de qualquer lugar com suporte.</p>
-            </div>
-            <svg class="icon oc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-
-          <button class="option-card" onclick="escolherObjetivo('Personal Trainer Presencial')">
-            <div class="oc-badge">
-              <svg class="icon lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
-            </div>
-            <div class="oc-body">
-              <p class="oc-h">Personal Trainer Presencial</p>
-              <p class="oc-p">Acompanhamento de perto, na prática.</p>
             </div>
             <svg class="icon oc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
