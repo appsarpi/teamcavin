@@ -1009,16 +1009,16 @@
     //  academias: nomes exatamente como aparecem acima, ex.: "Smart Fit Bosque da Praia"
     //  null = ainda não informado (o profissional aparece para qualquer escolha)
     //  whatsapp:  só dígitos, com 55 + DDD. Vazio = botão fica "em breve".
-    //  foto:      caminho da foto (ex.: "assets/taina.jpg"). Vazio = ícone com iniciais.
+    //  foto:      caminho da foto (ex.: "assets/tayna.jpg"). Vazio = ícone com iniciais.
     // ============================================================
     const EQUIPE = [
       { id: "thallys", nome: "Thallys", iniciais: "TH", papel: "Personal Trainer",
         whatsapp: NUMERO_WHATSAPP, foto: "", turnos: null, academias: null },
-      { id: "taina",   nome: "Tainá",   iniciais: "TA", papel: "Personal Trainer",
+      { id: "tayna",   nome: "Tayná",   iniciais: "TA", papel: "Personal Trainer",
         whatsapp: "", foto: "", turnos: null, academias: null },
     ];
     // Se os dois atendem o que o cliente marcou: "escolher" mostra os dois;
-    // "thallys" ou "taina" manda direto para essa pessoa.
+    // "thallys" ou "tayna" manda direto para essa pessoa.
     const QUANDO_OS_DOIS_ATENDEM = "escolher";
 
     const SEM_PREFERENCIA = "Qualquer uma";
@@ -1282,7 +1282,7 @@
       document.getElementById('prof-label').textContent = lista.length > 1 ? 'SUA EQUIPE' : 'SEU PERSONAL';
       document.getElementById('prof-titulo').textContent = lista.length > 1
         ? 'Os dois atendem no que você escolheu.'
-        : 'Quem vai treinar você é ' + (lista[0].p.id === 'taina' ? 'a ' : 'o ') + lista[0].p.nome + '.';
+        : 'Quem vai treinar você é ' + (lista[0].p.id === 'tayna' ? 'a ' : 'o ') + lista[0].p.nome + '.';
       document.getElementById('prof-sub').textContent = lista.length > 1
         ? 'Escolha com quem quer conversar, ' + primeiro + '.'
         : 'Chame no WhatsApp para combinar o horário, ' + primeiro + '.';
@@ -1340,7 +1340,7 @@
       b.className = 'btn-primary';
       if (p.whatsapp) {
         b.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span></span>';
-        b.querySelector('span').textContent = 'FALAR COM ' + (p.id === 'taina' ? 'A ' : 'O ') + p.nome.toUpperCase();
+        b.querySelector('span').textContent = 'FALAR COM ' + (p.id === 'tayna' ? 'A ' : 'O ') + p.nome.toUpperCase();
         b.onclick = () => enviarWhatsApp(p);
       } else {
         b.textContent = 'WHATSAPP EM BREVE';
