@@ -1027,6 +1027,27 @@
     // "thallys" ou "tayna" manda direto para essa pessoa.
     const QUANDO_OS_DOIS_ATENDEM = "escolher";
 
+    // Dados editados pela equipe no painel (teamcavin-painel.sarpilab.workers.dev).
+    // Se o painel não responder em 3 s, o site segue com os dados acima.
+    const CONFIG_URL = "https://teamcavin-painel.sarpilab.workers.dev/config.json";
+    (async function carregarConfigDoPainel() {
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 3000);
+        const r = await fetch(CONFIG_URL, { signal: ctl.signal, cache: "no-store" });
+        clearTimeout(t);
+        if (!r.ok) return;
+        const cfg = await r.json();
+        EQUIPE.forEach(p => {
+          const c = cfg && cfg.equipe && cfg.equipe[p.id];
+          if (!c) return;
+          if (typeof c.whatsapp === "string") p.whatsapp = c.whatsapp.replace(/\D/g, "");
+          if (c.turnos === null || Array.isArray(c.turnos)) p.turnos = c.turnos;
+          if (c.academias === null || Array.isArray(c.academias)) p.academias = c.academias;
+        });
+      } catch (e) { /* sem painel: usa os dados embutidos */ }
+    })();
+
     const SEM_PREFERENCIA = "Qualquer uma";
     const OUTRA = "Outra";
 
